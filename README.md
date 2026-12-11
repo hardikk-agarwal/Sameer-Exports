@@ -8,7 +8,7 @@ Static Astro site for brass-builders.com.
 npm install
 npm run dev       # http://localhost:4321
 npm run build     # static site in dist/
-npm run images    # rebuild the 86 product cut-outs, 691 catalogue photos, the 16 photographs, the 2 portraits, og.jpg and the icons
+npm run images    # rebuild the 86 product cut-outs, 691 catalogue photos, the 16 photographs, the 2 portraits, the certificate previews, og.jpg and the icons
 npm run catalogue # the downloadable catalogue PDF, from the same data and photos (needs Microsoft Edge or Google Chrome)
 ```
 
@@ -58,6 +58,10 @@ Ranges from outside the PDF (`EXTRA` in the script) come from the two JSON files
 The mark is redrawn as vectors from `Logo/Sameer Exports logo.png` (unchanged). Masters, colours and usage notes are in `Logo/polished/` (see its README; `preview.html` compares old and new). The site uses the flat red mark from `src/data/mark.json` in the header and footer, `public/favicon.svg` and `public/logo.svg`; `npm run images` makes `favicon.ico`, `favicon-96x96.png` (for search results: Google wants a raster icon over 48 px and does not read SVG favicons), `apple-touch-icon.png` and `logo.png` (structured data) from those two SVGs.
 
 The portraits on the About and Contact pages come from `Logo/Sanjeev-new.jpeg` (a photographed passport print) and `Logo/Sarthak.jpeg`. `npm run images` swaps their backdrops for the same warm grey and crops them 4:5 (`PEOPLE` in `scripts/build-images.mjs`); for the print it also trims the print's edges, removes dust, corrects the faded colour and smooths the grain. Names, designations, phones and emails are in `src/data/site.ts` (`people`).
+
+## Certificates
+
+The About page's Certificates section (`/about/#certificates`) shows each entry of `certificates` in `src/data/site.ts` (standard, scope, number, issuer, dates) with its scan from `public/certificates/`, linked whole; `npm run images` makes the previews. The home page facts and the footer link to the section, every page's LocalBusiness data lists the certificates (`hasCertification`), and the catalogue PDF names them. `sameer-exports-iso-14001.jpg` (ISO 14001:2015) and `sameer-exports-iso-45001.jpg` (ISO 45001:2018) are the certificates as supplied, with only print marks outside their design taken out (the printer's page number and date in the bottom band, specks and scanner shading on the edges). They stay valid only after each yearly surveillance audit (due 28 April 2026 and 28 April 2027). On renewal, replace the file under the same name, update the entry, then run `npm run images` and `npm run catalogue`. ISO 9001 is stated as text only; add its certificate the same way once you have the scan.
 
 ## Deploy (Cloudflare Pages)
 

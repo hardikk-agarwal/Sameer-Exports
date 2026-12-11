@@ -4,7 +4,7 @@ import '../styles/global.css';
 import fontUrl from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { site, people } from '../data/site';
+import { site, people, certificates } from '../data/site';
 
 interface Props {
   title: string;
@@ -60,6 +60,16 @@ const org = {
   ],
   founder: people.filter((p) => p.founder).map((p) => ({ '@type': 'Person', name: p.name, jobTitle: p.role })),
   employee: people.map((p) => ({ '@type': 'Person', name: p.name, jobTitle: p.role, telephone: p.phone, email: p.email })),
+  hasCertification: certificates.map((c) => ({
+    '@type': 'Certification',
+    name: `${c.standard} ${c.title}`,
+    description: `Scope: ${c.scope}`,
+    certificationIdentification: c.number,
+    issuedBy: { '@type': 'Organization', name: c.issuer },
+    validFrom: c.issued,
+    expires: c.expires,
+    image: new URL(c.file, site.url).href,
+  })),
 };
 // Google takes the site name shown in results from WebSite data; the lowercase domain is its documented last fallback.
 const website = {

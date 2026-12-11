@@ -62,6 +62,32 @@ export const team = [
   { id: 'hardik-agarwal', name: 'Hardik Agarwal', role: 'Frontend Designer' },
 ];
 
+// Certificates with their scans (public/certificates/), shown on the About page; `npm run images` makes the previews.
+export const certificates = [
+  {
+    id: 'iso-14001',
+    standard: 'ISO 14001:2015',
+    title: 'Environmental management system',
+    scope: 'Manufacture and export of hardware and fittings for builders, household products, and kitchen and bathroom accessories.',
+    issuer: 'Universal Certification Services Pvt. Ltd.',
+    number: 'UCSPL14612500271',
+    issued: '2025-04-29',
+    expires: '2028-04-28',
+    file: '/certificates/sameer-exports-iso-14001.jpg',
+  },
+  {
+    id: 'iso-45001',
+    standard: 'ISO 45001:2018',
+    title: 'Occupational health and safety management system',
+    scope: 'Manufacture and export of hardware and fittings for builders, household products, and kitchen and bathroom accessories.',
+    issuer: 'Universal Certification Services Pvt. Ltd.',
+    number: 'UCSPL45612500251',
+    issued: '2025-04-29',
+    expires: '2028-04-28',
+    file: '/certificates/sameer-exports-iso-45001.jpg',
+  },
+];
+
 export const nav = [
   { href: '/products/', label: 'Products' },
   { href: '/about/', label: 'About' },

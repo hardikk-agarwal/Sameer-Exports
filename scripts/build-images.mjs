@@ -4,8 +4,9 @@
 // Usage: npm run images (after node scripts/catalogue-sync.mjs has written src/data/catalogue.json)
 import sharp from 'sharp';
 import { createHash } from 'node:crypto';
-import { readFile, writeFile, mkdir, access, rm } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, access, rm, stat } from 'node:fs/promises';
 import path from 'node:path';
+import { certificates } from '../src/data/site.ts';
 
 const CATALOGUE = JSON.parse(await readFile('src/data/catalogue.json', 'utf8'));
 const CUTOUTS = Object.keys(CATALOGUE.products);
@@ -51,6 +52,7 @@ const PEOPLE = [
   { name: 'hardik-agarwal', src: 'Logo/Hardik Agarwal.jpeg' },
 ];
 const PEOPLE_WIDTHS = [160, 360, 720];
+const CERT_WIDTHS = [320, 640];
 const BACKDROP_IN = [228, 224, 217];
 const BACKDROP_OUT = [203, 198, 190];
 const SRC = path.resolve('catalogue/site/p');
@@ -277,6 +279,20 @@ for (const photo of PHOTOS) {
     }
   }
   meta[`photo:${photo.name}`] = { w: last.width, h: last.height, widths: photo.widths, ...(photo.band !== undefined && { band: BAND_WIDTHS }), v: await version(...files), credit: photo.credit, id: photo.id };
+}
+
+// Certificate previews for the About page; the scan itself is linked whole, so its size goes in the meta too.
+await mkdir(path.join(OUT, 'cert'), { recursive: true });
+for (const cert of certificates) {
+  const scan = path.join('public', cert.file);
+  const files = [];
+  let last;
+  for (const width of CERT_WIDTHS) {
+    const file = path.join(OUT, 'cert', `${cert.id}-${width}.webp`);
+    last = await sharp(scan).resize({ width, kernel: 'lanczos3' }).webp({ quality: 82, effort: 6 }).toFile(file);
+    files.push(file);
+  }
+  meta[`cert:${cert.id}`] = { w: last.width, h: last.height, widths: CERT_WIDTHS, v: await version(...files), bytes: (await stat(scan)).size };
 }
 
 // Replaces a plain studio backdrop: flood fill from the top and sides (colour close to the backdrop, or a smooth step

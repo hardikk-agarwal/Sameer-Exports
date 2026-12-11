@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 import qrcode from 'qrcode-generator';
 import { chromium } from 'playwright-core';
-import { site, people } from '../src/data/site.ts';
+import { site, people, certificates } from '../src/data/site.ts';
 import data from '../src/data/catalogue.json' with { type: 'json' };
 import meta from '../src/data/image-meta.json' with { type: 'json' };
 import mark from '../src/data/mark.json' with { type: 'json' };
@@ -288,7 +288,7 @@ const about = () => {
   const facts = [
     ['Established', String(site.founded)],
     ...people.map((p) => [p.role, p.name]),
-    ['Certification', 'ISO 9001'],
+    ['Certification', ['ISO 9001', ...certificates.map((c) => c.standard)].join(', ')],
     ['GSTIN', site.gstin],
     ['Import Export Code', site.iec],
     ['Factory and office', `${site.address.street}, ${site.address.city} ${site.address.postcode}, ${site.address.region}, ${site.address.country}`],
@@ -359,7 +359,7 @@ const flow = (page, n) => {
 const cover = () => `<section class="page cover"><img class="cover-art" src="cover.jpg" alt="">
   <div class="cover-top"><span class="logo">${markSvg()}<span><span class="logo-name">${esc(site.name)}</span><span class="logo-tag">${esc(site.tagline)}, Aligarh</span></span></span><span class="edition">Catalogue ${EDITION}</span></div>
   <div class="cover-title"><h1>Builders’ hardware in solid brass and iron</h1><p>Door handles, door fittings, locks, window fittings, cabinet hardware and hooks, made in our own factory in Aligarh since ${site.founded}.</p></div>
-  <div class="cover-foot"><span><b>${designCount}</b> designs</span><span><b>${rangeCount}</b> ranges</span><span><b>${finishes.length}</b> finishes</span><span>ISO 9001</span><a href="${site.url}/">${WEB}</a></div>
+  <div class="cover-foot"><span><b>${designCount}</b> designs</span><span><b>${rangeCount}</b> ranges</span><span><b>${finishes.length}</b> finishes</span><span>ISO 9001 · 14001 · 45001</span><a href="${site.url}/">${WEB}</a></div>
 </section>`;
 
 const back = () => `<section class="page back">
@@ -383,7 +383,7 @@ const back = () => `<section class="page back">
       </div>
     </div>
   </div>
-  <p class="back-small">ISO 9001 certified · GSTIN ${site.gstin} · IEC ${site.iec}<br>© ${EDITION} ${esc(site.name)} (${esc(site.tagline)}). Sizes are nominal; please confirm details with your quote.</p>
+  <p class="back-small">ISO 9001, 14001 and 45001 certified · GSTIN ${site.gstin} · IEC ${site.iec}<br>© ${EDITION} ${esc(site.name)} (${esc(site.tagline)}). Sizes are nominal; please confirm details with your quote.</p>
 </section>`;
 
 const font = (file) => pathToFileURL(path.resolve('node_modules/@fontsource-variable/archivo/files', file)).href;

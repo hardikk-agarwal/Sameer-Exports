@@ -85,7 +85,7 @@ const next = ['Note the codes, quantities and finish you need.', 'Send the list 
   <div class="container">
     <div class="legal">
       <p>© {year} {site.name} ({site.tagline}). All rights reserved.</p>
-      <p>ISO 9001 certified. IEC {site.iec}.</p>
+      <p><a href="/about/#certificates">ISO 9001, 14001 and 45001 certified</a>. IEC {site.iec}.</p>
     </div>
   </div>
 </footer>
@@ -224,6 +224,10 @@ const next = ['Note the codes, quantities and finish you need.', 'Send the list 
     border-top: 1px solid var(--night-line);
     color: var(--on-dark-muted);
     font-size: var(--step--1);
+  }
+
+  .legal a {
+    text-decoration-color: oklch(0.975 0.003 var(--hue) / 0.3);
   }
 
   @media (max-width: 63.99rem) {

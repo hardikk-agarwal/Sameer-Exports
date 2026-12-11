@@ -51,6 +51,20 @@ export const photo = (name: PhotoName) => {
   };
 };
 
+// Certificate previews, made by scripts/build-images.mjs from the scans in public/certificates/.
+export const certificatePreview = (id: string) => {
+  const m = (meta as unknown as Record<string, Omit<PhotoMeta, 'credit' | 'id'> & { bytes: number }>)[`cert:${id}`];
+  if (!m) throw new Error(`No certificate preview for ${id}`);
+  const url = (w: number) => `/img/cert/${id}-${w}.webp?v=${m.v}`;
+  return {
+    src: url(m.widths[1] ?? m.widths[0]),
+    srcset: m.widths.map((w) => `${url(w)} ${w}w`).join(', '),
+    width: m.w,
+    height: m.h,
+    bytes: m.bytes,
+  };
+};
+
 // Team portraits (4:5), made by scripts/build-images.mjs from the files in Logo/.
 export const portrait = (id: string) => {
   const m = (meta as unknown as Record<string, Omit<PhotoMeta, 'credit' | 'id'> & { v?: string }>)[`people:${id}`];

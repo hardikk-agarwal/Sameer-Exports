@@ -11,7 +11,7 @@ Buyers at hardware importers, wholesalers, distributors and brands (buyers in th
 Website for Sameer Exports (Brass Builders), Aligarh: a manufacturer and exporter of solid brass and black iron builders' hardware since 1994. Success is a qualified quote request (form, email or WhatsApp) and a request for the full photo catalogue.
 
 ## Brand Personality
-Precise, solid, export-ready. Plain factual voice, no superlatives. Confidence comes from real products, real item codes and real facts (est. 1994, ISO 9001, in-house sand casting and forging, Talanagri factory).
+Precise, solid, export-ready. Plain factual voice, no superlatives. Confidence comes from real products, real item codes and real facts (est. 1994, ISO 9001, 14001 and 45001, in-house sand casting and forging, Talanagri factory).
 
 ## Anti-references
 The old table-and-GIF exporter site; generic Indian B2B directory listings; beige-and-gold "luxury" templates; dark "foundry fire" sites; AI-template landing pages (eyebrows on every section, three identical cards, stat tiles).
