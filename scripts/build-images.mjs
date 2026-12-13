@@ -241,7 +241,8 @@ if (openings.length) console.log(`see-through openings cut in: ${openings.join('
 
 await mkdir(path.join(OUT, 'photo'), { recursive: true });
 for (const photo of PHOTOS) {
-  const cache = path.resolve(photo.src ?? `legacy/stock/${photo.id}-2400.jpg`);
+  // Originals stay in the repository: Unsplash re-encodes over time, so a new download would change every output.
+  const cache = path.resolve(photo.src ?? `catalogue/photos/${photo.id}-2400.jpg`);
   try {
     await access(cache);
   } catch {

@@ -49,7 +49,7 @@ Then `npm run check`, and `npm run check:browser` for anything that changes what
 
 ## Checks
 
-- `npm run check` (a few seconds, after the build) reads `dist/` and the data: every page's title (60 characters at most), description (160), one h1 and its canonical link; links, anchors and images that resolve, and `?v=` on `/img/` URLs; nothing the Content-Security-Policy would block (inline scripts or event handlers, third-party files); the sitemap, `robots.txt` and `_redirects` (301s, no chains, targets that exist); the lockfile's registry; each `catalogue/*.json` against `catalogue.json`; a photo and a mask for every cut-out; a catalogue PDF made from the current data, photos and facts (a fingerprint in `catalogue-pdf.json`).
+- `npm run check` (a few seconds, after the build) reads `dist/` and the data: every page's title (60 characters at most), description (160), one h1 and its canonical link; links, anchors and images that resolve, and `?v=` on `/img/` URLs; nothing the Content-Security-Policy would block (inline scripts or event handlers, third-party files); the sitemap, `robots.txt` and `_redirects` (301s, no chains, targets that exist); the lockfile's registry; each `catalogue/*.json` against `catalogue.json`; a photo and a mask for every cut-out; an original in `catalogue/photos/` for every Unsplash photograph; a catalogue PDF made from the current data, photos and facts (a fingerprint in `catalogue-pdf.json`).
 - `npm run check:browser` (about 20 s) serves `dist/` with the real headers and opens every page at 360, 820 and 1440 px: sideways scrolling, files that fail to load, CSP violations and script errors, and on the phone text under 12 px and tap targets under 24 px. Then it uses the header search, "Add to quote list" into the quote form, and the phone menu's search. If you change one of those on purpose, update its step in `scripts/check-browser.mjs` in the same commit.
 - `npm run catalogue` fails when a text is clipped or an image is missing in the PDF; it prints which.
 - The checks don't judge looks. Look at what you changed at phone and desktop widths; for the PDF, look at the pages you touched (its layout is computed in millimetres, so a longer text can overflow a family band: shorten the text).
@@ -86,7 +86,7 @@ Then `npm run check`, and `npm run check:browser` for anything that changes what
 
 ## Photographs
 
-The large photographs (openings, family cards, page heads) are `PHOTOS` in `scripts/build-images.mjs`: an Unsplash `id` (Unsplash License) or a `src` file in the repository, a `credit`, `widths`, and optional `crop`, `flop`, `hue` and `band` (the phone crop of an opening photo). A new one also needs its alt text in `alts` in `src/data/photos.ts` and its credit in README ("Replace before launch"), then `npm run images`. Hardware in place, no other brand's recognisable products, logos or text. Most are stand-ins until the factory's own shoot; the owner's own photos replace them under the same names.
+The large photographs (openings, family cards, page heads) are `PHOTOS` in `scripts/build-images.mjs`: an Unsplash `id` (Unsplash License) or a `src` file in the repository, a `credit`, `widths`, and optional `crop`, `flop`, `hue` and `band` (the phone crop of an opening photo). Unsplash originals are kept in `catalogue/photos/` (`<id>-2400.jpg`): `npm run images` downloads a new one there once, and you commit it, so the build never depends on Unsplash. A new photograph also needs its alt text in `alts` in `src/data/photos.ts` and its credit in README ("Replace before launch"). Hardware in place, no other brand's recognisable products, logos or text. Most are stand-ins until the factory's own shoot; the owner's own photos replace them under the same names.
 
 ## Certificates
 
@@ -126,9 +126,9 @@ Cloudflare (hosting, DNS, the www redirect, analytics), GoDaddy (the domain), Go
 - `src/pages/`: pages; `products/[range].astro` makes every range page; `sitemap.xml.ts` lists the pages (add a new page there, and to `Header.astro` and `Footer.astro` if it belongs in the menus); `designs.json.ts` is the search data. `src/components/`, `src/layouts/Base.astro` (head and structured data), `src/styles/global.css`, `src/scripts/finder.ts` (search).
 - `src/data/`: `site.ts` (company facts), `photos.ts` (photo alt text, family photos), generated `catalogue.json`, `image-meta.json`, `catalogue-pdf.json`.
 - `scripts/`: `catalogue-sync.mjs`, `build-images.mjs`, `catalogue-pdf.mjs` (+ `.css`, `pdf-sources.mjs`), `check.mjs`, `check-browser.mjs`, `indexnow.mjs`, and `legacy-crawl.mjs` (crawled the old website once).
-- `catalogue/`: the source catalogue PDF and its text, extra range files (`*.json`), `New products/` (the owner's photos of the chain locks), and `site/p`, `site/t`, `site/mask` (product photos and masks) with the data the sync reads.
+- `catalogue/`: the source catalogue PDF and its text, extra range files (`*.json`), `New products/` (the owner's photos of the chain locks), `photos/` (originals of the Unsplash photographs), and `site/p`, `site/t`, `site/mask` (product photos and masks) with the data the sync reads.
 - `tools/cutouts/`: contact sheets, cut-outs and masks (not part of the build).
 - `public/`: `_headers`, `_redirects`, `robots.txt`, the IndexNow key file, certificates, the catalogue PDF, generated images.
 - `Logo/`: logo masters and the portrait photos.
-- `legacy/`: the old website's product list and photos (for its redirects and to tell old photos apart); `legacy/stock/` caches downloaded photographs (ignored by git).
+- `legacy/`: the old website's product list and photos (for its redirects and to tell old photos apart); `legacy/stock/` is an old download cache (ignored by git, no longer used).
 - `backup/` (ignored by git, may not exist): local copies of earlier versions. Never edit, build or copy from them.

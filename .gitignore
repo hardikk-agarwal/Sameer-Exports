@@ -5,7 +5,7 @@ dist/
 .env.*
 !.env.example
 legacy/sheets/
-# Download cache: scripts/build-images.mjs fetches these photos again when missing.
+# Old download cache of the photographs; their originals are now in catalogue/photos/.
 legacy/stock/
 # Failed downloads from the old site: HTML error pages saved with a .jpg name.
 legacy/images/architectural-ironmongery__gifs__tee-hinges-2640-bg.jpg

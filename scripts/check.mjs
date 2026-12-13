@@ -157,6 +157,10 @@ for (const code of codes) {
 }
 if (noPhoto.length) fail('catalogue/site/p', `no photo for ${list(noPhoto)}: npm run images downloads catalogue photos; make new ones with tools/cutouts/cutout.mjs`);
 if (noMask.length) fail('catalogue/site/mask', `no product mask for ${list(noMask)}, so bright metal gets cut away: in tools/cutouts run node masks.mjs ${noMask.join(',')}, then npm run images`);
+const meta = JSON.parse(await readFile('src/data/image-meta.json', 'utf8'));
+const noOriginal = [];
+for (const [key, m] of Object.entries(meta)) if (key.startsWith('photo:') && m.id && !(await exists(`catalogue/photos/${m.id}-2400.jpg`))) noOriginal.push(key.slice(6));
+if (noOriginal.length) fail('catalogue/photos', `no original for ${list(noOriginal)}: npm run images downloads it; commit it with the photographs`);
 if (!(await exists(PDF)) || (await stat(PDF)).size !== pdf.bytes) fail('catalogue PDF', 'does not match src/data/catalogue-pdf.json: run npm run catalogue');
 else if (pdf.sources !== (await pdfSources())) fail('catalogue PDF', 'made from older data, photos or company facts: run npm run catalogue');
 const unpaged = ranges.filter((r) => !(r.id in pdf.ranges)).map((r) => r.id);
