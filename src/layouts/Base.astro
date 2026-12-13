@@ -62,12 +62,12 @@ const org = {
   employee: people.map((p) => ({ '@type': 'Person', name: p.name, jobTitle: p.role, telephone: p.phone, email: p.email })),
   hasCertification: certificates.map((c) => ({
     '@type': 'Certification',
-    name: `${c.standard} ${c.title}`,
-    description: `Scope: ${c.scope}`,
+    name: c.name,
+    description: c.scope ? `${c.title}. Scope: ${c.scope}` : c.title,
     certificationIdentification: c.number,
     issuedBy: { '@type': 'Organization', name: c.issuer },
     validFrom: c.issued,
-    expires: c.expires,
+    ...(c.expires && { expires: c.expires }),
     image: new URL(c.file, site.url).href,
   })),
 };

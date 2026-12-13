@@ -14,10 +14,10 @@ export const site = {
     email: 'info@brass-builders.com',
   },
   address: {
-    street: 'C-235, Ramghat Road, UPSIDC Sector 2, Talanagri',
+    street: 'C-235 Sector 2, Talanagri, Ramghat Road, UPSIDC',
     city: 'Aligarh',
     region: 'Uttar Pradesh',
-    postcode: '202002',
+    postcode: '202001',
     country: 'India',
     lat: 27.9303815,
     lng: 78.1375334,
@@ -62,14 +62,30 @@ export const team = [
   { id: 'hardik-agarwal', name: 'Hardik Agarwal', role: 'Frontend Designer' },
 ];
 
+export type Certificate = { id: string; name: string; title: string; number: string; numberLabel?: string; issuer: string; issued: string; expires?: string; scope?: string; file: string };
+
+const isoScope = 'Manufacture and export of hardware and fittings for builders, household products, and kitchen and bathroom accessories.';
+const ucs = 'Universal Certification Services Pvt. Ltd.';
+
 // Certificates with their scans (public/certificates/), shown on the About page; `npm run images` makes the previews.
-export const certificates = [
+export const certificates: Certificate[] = [
+  {
+    id: 'iso-9001',
+    name: 'ISO 9001:2015',
+    title: 'Quality management system',
+    scope: isoScope,
+    issuer: ucs,
+    number: 'UCSPL09802501221',
+    issued: '2025-04-29',
+    expires: '2028-04-28',
+    file: '/certificates/sameer-exports-iso-9001.jpg',
+  },
   {
     id: 'iso-14001',
-    standard: 'ISO 14001:2015',
+    name: 'ISO 14001:2015',
     title: 'Environmental management system',
-    scope: 'Manufacture and export of hardware and fittings for builders, household products, and kitchen and bathroom accessories.',
-    issuer: 'Universal Certification Services Pvt. Ltd.',
+    scope: isoScope,
+    issuer: ucs,
     number: 'UCSPL14612500271',
     issued: '2025-04-29',
     expires: '2028-04-28',
@@ -77,14 +93,24 @@ export const certificates = [
   },
   {
     id: 'iso-45001',
-    standard: 'ISO 45001:2018',
+    name: 'ISO 45001:2018',
     title: 'Occupational health and safety management system',
-    scope: 'Manufacture and export of hardware and fittings for builders, household products, and kitchen and bathroom accessories.',
-    issuer: 'Universal Certification Services Pvt. Ltd.',
+    scope: isoScope,
+    issuer: ucs,
     number: 'UCSPL45612500251',
     issued: '2025-04-29',
     expires: '2028-04-28',
     file: '/certificates/sameer-exports-iso-45001.jpg',
+  },
+  {
+    id: 'iec',
+    name: 'Importer-Exporter Code',
+    title: 'Registration to export and import',
+    number: site.iec,
+    numberLabel: 'IEC number',
+    issuer: 'Directorate General of Foreign Trade, Government of India',
+    issued: '1994-08-04',
+    file: '/certificates/sameer-exports-iec.jpg',
   },
 ];
 

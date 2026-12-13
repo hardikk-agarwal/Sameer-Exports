@@ -1,14 +1,14 @@
 {
   "edition": 2026,
-  "pages": 70,
-  "bytes": 7746932,
+  "pages": 73,
+  "bytes": 8096777,
   "families": {
     "door-handles": 5,
     "door-fittings": 19,
     "locks-bolts-latches": 32,
     "window-fittings": 41,
     "cabinet-hardware": 47,
-    "hooks-home-fittings": 61
+    "hooks-home-fittings": 64
   },
   "ranges": {
     "chrome-and-black-lever-handles": 5,
@@ -45,20 +45,22 @@
     "iron-window-fittings": 46,
     "brass-cabinet-knobs": 47,
     "iron-cabinet-knobs": 48,
-    "brass-drawer-pulls": 50,
-    "iron-drawer-pulls": 52,
-    "brass-cabinet-handles": 53,
-    "iron-cabinet-handles": 54,
-    "brass-pull-handles": 56,
-    "brass-flush-pulls-rings": 57,
-    "iron-cage-handles": 58,
-    "brass-cabinet-fittings": 59,
-    "brass-castor-wheels": 60,
-    "brass-hooks": 61,
-    "iron-hooks": 64,
-    "brass-curtain-holds-tie-backs": 65,
-    "brass-bathroom-fittings": 66,
-    "brass-stair-fittings": 68,
-    "cast-iron-pulleys": 69
+    "ceramic-stone-acrylic-knobs": 50,
+    "brass-drawer-pulls": 52,
+    "iron-drawer-pulls": 54,
+    "ceramic-stone-acrylic-pulls": 55,
+    "brass-cabinet-handles": 56,
+    "iron-cabinet-handles": 57,
+    "brass-pull-handles": 58,
+    "brass-flush-pulls-rings": 59,
+    "iron-cage-handles": 60,
+    "brass-cabinet-fittings": 61,
+    "brass-castor-wheels": 63,
+    "brass-hooks": 64,
+    "iron-hooks": 67,
+    "brass-curtain-holds-tie-backs": 68,
+    "brass-bathroom-fittings": 69,
+    "brass-stair-fittings": 71,
+    "cast-iron-pulleys": 72
   }
 }

@@ -288,7 +288,7 @@ const about = () => {
   const facts = [
     ['Established', String(site.founded)],
     ...people.map((p) => [p.role, p.name]),
-    ['Certification', ['ISO 9001', ...certificates.map((c) => c.standard)].join(', ')],
+    ['Certification', certificates.filter((c) => c.name.startsWith('ISO')).map((c) => c.name).join(', ')],
     ['GSTIN', site.gstin],
     ['Import Export Code', site.iec],
     ['Factory and office', `${site.address.street}, ${site.address.city} ${site.address.postcode}, ${site.address.region}, ${site.address.country}`],

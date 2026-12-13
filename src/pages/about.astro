@@ -12,7 +12,7 @@ const details = [
   ['Established', String(site.founded)],
   ...people.map((p) => [p.role, p.name]),
   ['Legal status', 'Proprietorship firm'],
-  ['Certification', ['ISO 9001', ...certificates.map((c) => c.standard)].join(', ')],
+  ['Certification', certificates.filter((c) => c.name.startsWith('ISO')).map((c) => c.name).join(', ')],
   ['GSTIN', site.gstin],
   ['Import Export Code', site.iec],
   ['Factory and office', `${site.address.street}, ${site.address.city} ${site.address.postcode}, ${site.address.region}, ${site.address.country}`],
@@ -129,40 +129,44 @@ const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en
   </section>
 
   <section class="section certs" id="certificates" aria-labelledby="certs-title">
-    <div class="container certs-grid">
+    <div class="container">
       <div class="certs-head">
         <h2 id="certs-title">Certificates</h2>
-        <p class="lede">For your supplier file. Ask us for any other document your compliance checks need.</p>
+        <p class="lede">Our quality, environmental, and health and safety management are ISO certified, and we have been a registered exporter since 1994.</p>
       </div>
-      {
-        certificates.map((c) => {
-          const img = certificatePreview(c.id);
-          return (
-            <article class="cert" aria-labelledby={`${c.id}-title`}>
-              <a class="cert-doc" href={c.file} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-                <img src={img.src} srcset={img.srcset} sizes="(min-width: 64rem) 16rem, (min-width: 48rem) 13rem, 7rem" width={img.width} height={img.height} alt="" loading="lazy" decoding="async" />
-              </a>
-              <div class="cert-name">
-                <h3 id={`${c.id}-title`}>{c.standard}</h3>
-                <p class="label">{c.title}</p>
-              </div>
-              <dl class="cert-facts">
-                <div class="wide"><dt class="label">Scope</dt><dd>{c.scope}</dd></div>
-                <div><dt class="label">Certificate number</dt><dd class="code">{c.number}</dd></div>
-                <div><dt class="label">Valid until</dt><dd><time datetime={c.expires}>{day(c.expires)}</time></dd></div>
-                <div class="wide"><dt class="label">Issued by</dt><dd>{c.issuer}</dd></div>
-              </dl>
-              <a class="text-link cert-link" href={c.file} target="_blank" rel="noopener">
-                <Icon name="file-jpg" /> View the full certificate<span class="visually-hidden">, {c.standard}</span> (JPG,&nbsp;{Math.round(img.bytes / 1e3)}&nbsp;KB)
-              </a>
-            </article>
-          );
-        })
-      }
-      <div class="quality">
-        <Icon name="certificate" size="28" />
-        <p><strong>ISO 9001 certified.</strong> We run strict quality control at every stage, from the casting to the carton.</p>
-      </div>
+      <ul class="cert-list" role="list">
+        {
+          certificates.map((c) => {
+            const img = certificatePreview(c.id);
+            return (
+              <li class="cert">
+                <a class="cert-doc" href={c.file} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                  <img src={img.src} srcset={img.srcset} sizes="(min-width: 64rem) 21vw, (min-width: 48rem) 44vw, 6.5rem" width={img.width} height={img.height} alt="" loading="lazy" decoding="async" />
+                </a>
+                <div class="cert-name">
+                  <h3>{c.name}</h3>
+                  <p class="label">{c.title}</p>
+                </div>
+                <dl class="cert-facts">
+                  <div><dt class="label">{c.numberLabel ?? 'Certificate number'}</dt><dd class="code">{c.number}</dd></div>
+                  {c.expires ? (
+                    <div><dt class="label">Valid until</dt><dd><time datetime={c.expires}>{day(c.expires)}</time></dd></div>
+                  ) : (
+                    <div><dt class="label">Issued</dt><dd><time datetime={c.issued}>{day(c.issued)}</time></dd></div>
+                  )}
+                  <div><dt class="label">Issued by</dt><dd>{c.issuer}</dd></div>
+                </dl>
+                <a class="text-link cert-link" href={c.file} target="_blank" rel="noopener">
+                  <Icon name="file-jpg" /> View certificate<span class="visually-hidden">, {c.name}</span> (JPG,&nbsp;{Math.round(img.bytes / 1e3)}&nbsp;KB)
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+      <p class="certs-note">
+        The three ISO certificates cover the manufacture and export of hardware and fittings for builders, household products, and kitchen and bathroom accessories. Our IEC can be checked on <a href="https://www.dgft.gov.in/" rel="noopener" target="_blank">dgft.gov.in</a> under Services, View any IEC details. Ask us for any other document your compliance checks need.
+      </p>
     </div>
   </section>
 
@@ -399,59 +403,49 @@ const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en
     border-top: 1px solid var(--line-strong);
   }
 
-  .quality {
-    grid-column: 5 / -1;
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-    max-width: 66ch;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--line);
-    color: var(--ink-2);
-  }
-
-  .quality strong {
-    font-weight: 600;
-    color: var(--ink);
-  }
-
-  .quality :global(svg) {
-    flex: none;
-    color: var(--indigo);
-  }
-
   .certs {
     padding-top: 0;
   }
 
-  .certs-grid {
+  .certs-head {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 2.5rem clamp(0.75rem, 0.5rem + 0.8vw, 1.25rem);
-    align-items: start;
+    gap: 1.25rem clamp(0.75rem, 0.5rem + 0.8vw, 1.25rem);
+    align-items: end;
+    margin-bottom: clamp(2.25rem, 1.5rem + 2vw, 3.5rem);
   }
 
-  .certs-head {
+  .certs-head h2 {
     grid-column: 1 / span 4;
+  }
+
+  .certs-head .lede {
+    grid-column: 5 / -1;
+  }
+
+  /* Each card spans four rows of the list (subgrid), so scans, names, facts and links line up across a row. */
+  .cert-list {
     display: grid;
-    gap: 1.25rem;
-    padding-right: clamp(0rem, 2vw, 2rem);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3rem clamp(1.25rem, 0.5rem + 2vw, 2.5rem);
+    margin: 0;
   }
 
   .cert {
-    grid-column: 5 / -1;
     display: grid;
-    grid-template-columns: 16rem minmax(0, 1fr);
-    grid-template-rows: auto auto auto 1fr;
-    grid-template-areas: 'doc name' 'doc facts' 'doc link' 'doc .';
-    gap: 1.5rem clamp(1.5rem, 0.5rem + 2.5vw, 3rem);
+    grid-template-columns: minmax(0, 1fr);
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 1rem;
   }
 
-  /* The scan is a white page: a hairline and a soft shadow lift it off the paper-coloured page. */
+  /* The scans are white pages: a hairline and a soft shadow lift them off the paper-coloured page. */
   .cert-doc {
-    grid-area: doc;
+    position: relative;
     align-self: start;
     display: block;
+    aspect-ratio: 1 / 1.4142;
+    margin-bottom: 0.5rem;
     border: 1px solid var(--line);
     background: oklch(1 0 0);
     box-shadow: 0 1px 2px oklch(0.3 0.03 var(--hue) / 0.08), 0 0.9rem 2rem -0.8rem oklch(0.3 0.03 var(--hue) / 0.22);
@@ -464,46 +458,55 @@ const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en
   }
 
   .cert-doc img {
+    position: absolute;
+    inset: 0;
     width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
 
   .cert-name {
-    grid-area: name;
     display: grid;
+    align-content: start;
     gap: 0.35rem;
-    padding-top: 1.1rem;
-    border-top: 1px solid var(--line-strong);
   }
 
   .cert h3 {
-    font-size: var(--step-2);
+    font-size: var(--step-1);
     font-stretch: 112%;
-    line-height: 1.1;
+    line-height: 1.15;
   }
 
   .cert-facts {
-    grid-area: facts;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem var(--gutter);
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 0.9rem;
   }
 
-  .cert-facts .wide {
-    grid-column: 1 / -1;
+  .cert-facts div {
+    gap: 0.2rem;
   }
 
   .cert-facts dd {
-    font-size: var(--step-0);
-    line-height: 1.5;
-    max-width: 52ch;
+    font-size: 1rem;
+    line-height: 1.45;
   }
 
   .cert-link {
-    grid-area: link;
+    align-self: start;
     justify-self: start;
   }
 
   .cert-link :global(svg) {
     margin: 0 0.4em 0 0;
+  }
+
+  .certs-note {
+    max-width: 72ch;
+    margin-top: clamp(2.5rem, 1.5rem + 2vw, 3.5rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    color: var(--ink-2);
   }
 
   .details {
@@ -547,14 +550,13 @@ const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en
     .people-head,
     .team-grid h2,
     .team-list,
-    .certs-head,
-    .cert,
-    .quality {
+    .certs-head h2,
+    .certs-head .lede {
       grid-column: 1 / -1;
     }
 
-    .cert {
-      grid-template-columns: 13rem minmax(0, 1fr);
+    .cert-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .person {
@@ -593,16 +595,30 @@ const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en
       grid-template-columns: minmax(0, 1fr);
     }
 
-    /* Small scan beside the name; the facts and the link run full width below. */
-    .cert {
-      grid-template-columns: 7rem minmax(0, 1fr);
-      grid-template-rows: none;
-      grid-template-areas: 'doc name' 'facts facts' 'link link';
-      align-items: center;
+    /* Small scan beside the name, facts and link. */
+    .cert-list {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 2.25rem;
     }
 
-    .cert-facts {
-      grid-template-columns: minmax(0, 1fr);
+    .cert {
+      grid-row: auto;
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      grid-template-rows: none;
+      grid-auto-rows: auto;
+      column-gap: 1.25rem;
+      row-gap: 0.75rem;
+    }
+
+    .cert-doc {
+      grid-row: 1 / span 3;
+      margin-bottom: 0;
+    }
+
+    .cert-name,
+    .cert-facts,
+    .cert-link {
+      grid-column: 2;
     }
   }
 </style>

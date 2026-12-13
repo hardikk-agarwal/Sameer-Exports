@@ -1,7 +1,7 @@
 {
- "source": "Sameer Exports catalogue 2026 (catalogue/Sameer-Exports-Catalogue.pdf), plus catalogue/door-handles.json and catalogue/security-chain-locks.json",
- "designs": 691,
- "ranges": 49,
+ "source": "Sameer Exports catalogue 2026 (catalogue/Sameer-Exports-Catalogue.pdf), plus catalogue/door-handles.json and catalogue/security-chain-locks.json and catalogue/ceramic-stone-acrylic.json",
+ "designs": 729,
+ "ranges": 51,
  "finishes": [
   {
    "code": "BPL",
@@ -3115,7 +3115,7 @@
   {
    "id": "cabinet-hardware",
    "name": "Cabinet hardware",
-   "text": "Knobs, drawer pulls, cabinet and pull handles, flush pulls and rings, cage handles, cabinet fittings and castor wheels, in brass and iron.",
+   "text": "Knobs, drawer pulls, cabinet and pull handles, flush pulls and rings, cage handles, cabinet fittings and castor wheels in brass and iron, and knobs and pulls in ceramic, stone and acrylic.",
    "page": 22,
    "ranges": [
     {
@@ -3283,6 +3283,209 @@
        "name": "Knob",
        "size": "32mm",
        "finish": "Powder coated"
+      }
+     ]
+    },
+    {
+     "id": "ceramic-stone-acrylic-knobs",
+     "name": "Ceramic, stone and acrylic knobs",
+     "title": "Ceramic, stone and acrylic knobs",
+     "full": "Ceramic, Stone & Acrylic Knobs",
+     "count": 32,
+     "page": null,
+     "image": "SE-54006",
+     "designs": [
+      {
+       "code": "SE-54001",
+       "name": "Ceramic striped ball knob",
+       "size": "",
+       "finish": "Red and white"
+      },
+      {
+       "code": "SE-54002",
+       "name": "Ceramic striped cone knob",
+       "size": "",
+       "finish": "Red and white"
+      },
+      {
+       "code": "SE-54003",
+       "name": "Ceramic striped ball knob",
+       "size": "",
+       "finish": "Navy and white"
+      },
+      {
+       "code": "SE-54004",
+       "name": "Ceramic striped ball knob",
+       "size": "",
+       "finish": "Black and white"
+      },
+      {
+       "code": "SE-54005",
+       "name": "Ceramic striped melon knob",
+       "size": "",
+       "finish": "Black and white"
+      },
+      {
+       "code": "SE-54006",
+       "name": "Ceramic striped knob",
+       "size": "",
+       "finish": "Black, white and pink"
+      },
+      {
+       "code": "SE-54007",
+       "name": "Ceramic banded knob",
+       "size": "",
+       "finish": "White and navy"
+      },
+      {
+       "code": "SE-54008",
+       "name": "Ceramic star knob",
+       "size": "",
+       "finish": "Burgundy and white"
+      },
+      {
+       "code": "SE-54009",
+       "name": "Ceramic sunburst knob",
+       "size": "",
+       "finish": "Pink and white"
+      },
+      {
+       "code": "SE-54010",
+       "name": "Ceramic sunburst knob",
+       "size": "",
+       "finish": "Teal and white"
+      },
+      {
+       "code": "SE-54011",
+       "name": "Ceramic flower knob",
+       "size": "",
+       "finish": "Black and white"
+      },
+      {
+       "code": "SE-54012",
+       "name": "Ceramic lattice knob",
+       "size": "",
+       "finish": "Brown and white"
+      },
+      {
+       "code": "SE-54013",
+       "name": "Ceramic dotted knob",
+       "size": "",
+       "finish": "Black and white"
+      },
+      {
+       "code": "SE-54014",
+       "name": "Ceramic crackle knob",
+       "size": "",
+       "finish": "Pink and black"
+      },
+      {
+       "code": "SE-54015",
+       "name": "Ceramic alphabet knob",
+       "size": "",
+       "finish": "White with coloured letters"
+      },
+      {
+       "code": "SE-54016",
+       "name": "Stone rectangular knob",
+       "size": "",
+       "finish": "White"
+      },
+      {
+       "code": "SE-54017",
+       "name": "Marble knob with brass mesh",
+       "size": "",
+       "finish": "White and brass"
+      },
+      {
+       "code": "SE-54018",
+       "name": "Round stone knob",
+       "size": "",
+       "finish": "Assorted colours"
+      },
+      {
+       "code": "SE-54019",
+       "name": "Acrylic swirl knob",
+       "size": "",
+       "finish": "Red and cream"
+      },
+      {
+       "code": "SE-54020",
+       "name": "Acrylic swirl knob",
+       "size": "",
+       "finish": "Black and cream"
+      },
+      {
+       "code": "SE-54021",
+       "name": "Acrylic striped knob",
+       "size": "",
+       "finish": "Black and cream"
+      },
+      {
+       "code": "SE-54022",
+       "name": "Acrylic and wood inlay knob",
+       "size": "",
+       "finish": "Cream and wood, brass rim"
+      },
+      {
+       "code": "SE-54023",
+       "name": "Acrylic and wood knob",
+       "size": "",
+       "finish": "Blue and wood, brass rim"
+      },
+      {
+       "code": "SE-54024",
+       "name": "Painted acrylic knob",
+       "size": "",
+       "finish": "Multicolour, brass rim"
+      },
+      {
+       "code": "SE-54025",
+       "name": "Acrylic gold flake knob",
+       "size": "",
+       "finish": "Clear and gold, brass rim"
+      },
+      {
+       "code": "SE-54026",
+       "name": "Checkerboard inlay knob",
+       "size": "",
+       "finish": "Black and pearl, brass rim"
+      },
+      {
+       "code": "SE-54027",
+       "name": "Acrylic and wood square knob",
+       "size": "",
+       "finish": "Red and wood"
+      },
+      {
+       "code": "SE-54028",
+       "name": "Acrylic and wood knob",
+       "size": "",
+       "finish": "Black, wood and yellow"
+      },
+      {
+       "code": "SE-54029",
+       "name": "Oval acrylic and wood knob",
+       "size": "",
+       "finish": "Cream and wood"
+      },
+      {
+       "code": "SE-54030",
+       "name": "Clear swirl knob",
+       "size": "",
+       "finish": "Clear"
+      },
+      {
+       "code": "SE-54031",
+       "name": "Clear melon knob",
+       "size": "",
+       "finish": "Pink stripes"
+      },
+      {
+       "code": "SE-54032",
+       "name": "Melon knob",
+       "size": "",
+       "finish": "Smoke grey and green"
       }
      ]
     },
@@ -3547,6 +3750,53 @@
        "name": "Cabinet pull",
        "size": "",
        "finish": "Antique brass"
+      }
+     ]
+    },
+    {
+     "id": "ceramic-stone-acrylic-pulls",
+     "name": "Ceramic, stone and acrylic pulls",
+     "title": "Ceramic, stone and acrylic pulls",
+     "full": "Ceramic, Stone & Acrylic Pulls",
+     "count": 6,
+     "page": null,
+     "image": "SE-54035",
+     "designs": [
+      {
+       "code": "SE-54033",
+       "name": "Stone T-bar pull",
+       "size": "",
+       "finish": "White and brass"
+      },
+      {
+       "code": "SE-54034",
+       "name": "Oval marble pull",
+       "size": "",
+       "finish": "White and brass"
+      },
+      {
+       "code": "SE-54035",
+       "name": "Acrylic bar pull",
+       "size": "",
+       "finish": "Clear and brass"
+      },
+      {
+       "code": "SE-54036",
+       "name": "Acrylic back-to-back pull handle",
+       "size": "",
+       "finish": "Clear and brass"
+      },
+      {
+       "code": "SE-54037",
+       "name": "Acrylic T-bar pull",
+       "size": "",
+       "finish": "Smoke, pink and green"
+      },
+      {
+       "code": "SE-54038",
+       "name": "Inlay pull handle",
+       "size": "",
+       "finish": "White and green"
       }
      ]
     },
@@ -5374,6 +5624,234 @@
    "range": "security-chain-locks",
    "size": "",
    "finish": "Satin silver"
+  },
+  "SE-54001": {
+   "name": "Ceramic striped ball knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Red and white"
+  },
+  "SE-54002": {
+   "name": "Ceramic striped cone knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Red and white"
+  },
+  "SE-54003": {
+   "name": "Ceramic striped ball knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Navy and white"
+  },
+  "SE-54004": {
+   "name": "Ceramic striped ball knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Black and white"
+  },
+  "SE-54005": {
+   "name": "Ceramic striped melon knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Black and white"
+  },
+  "SE-54006": {
+   "name": "Ceramic striped knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Black, white and pink"
+  },
+  "SE-54007": {
+   "name": "Ceramic banded knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "White and navy"
+  },
+  "SE-54008": {
+   "name": "Ceramic star knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Burgundy and white"
+  },
+  "SE-54009": {
+   "name": "Ceramic sunburst knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Pink and white"
+  },
+  "SE-54010": {
+   "name": "Ceramic sunburst knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Teal and white"
+  },
+  "SE-54011": {
+   "name": "Ceramic flower knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Black and white"
+  },
+  "SE-54012": {
+   "name": "Ceramic lattice knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Brown and white"
+  },
+  "SE-54013": {
+   "name": "Ceramic dotted knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Black and white"
+  },
+  "SE-54014": {
+   "name": "Ceramic crackle knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Pink and black"
+  },
+  "SE-54015": {
+   "name": "Ceramic alphabet knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "White with coloured letters"
+  },
+  "SE-54016": {
+   "name": "Stone rectangular knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "White"
+  },
+  "SE-54017": {
+   "name": "Marble knob with brass mesh",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "White and brass"
+  },
+  "SE-54018": {
+   "name": "Round stone knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Assorted colours"
+  },
+  "SE-54019": {
+   "name": "Acrylic swirl knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Red and cream"
+  },
+  "SE-54020": {
+   "name": "Acrylic swirl knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Black and cream"
+  },
+  "SE-54021": {
+   "name": "Acrylic striped knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Black and cream"
+  },
+  "SE-54022": {
+   "name": "Acrylic and wood inlay knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Cream and wood, brass rim"
+  },
+  "SE-54023": {
+   "name": "Acrylic and wood knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Blue and wood, brass rim"
+  },
+  "SE-54024": {
+   "name": "Painted acrylic knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Multicolour, brass rim"
+  },
+  "SE-54025": {
+   "name": "Acrylic gold flake knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Clear and gold, brass rim"
+  },
+  "SE-54026": {
+   "name": "Checkerboard inlay knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Black and pearl, brass rim"
+  },
+  "SE-54027": {
+   "name": "Acrylic and wood square knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Red and wood"
+  },
+  "SE-54028": {
+   "name": "Acrylic and wood knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Black, wood and yellow"
+  },
+  "SE-54029": {
+   "name": "Oval acrylic and wood knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Cream and wood"
+  },
+  "SE-54030": {
+   "name": "Clear swirl knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Clear"
+  },
+  "SE-54031": {
+   "name": "Clear melon knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Pink stripes"
+  },
+  "SE-54032": {
+   "name": "Melon knob",
+   "range": "ceramic-stone-acrylic-knobs",
+   "size": "",
+   "finish": "Smoke grey and green"
+  },
+  "SE-54033": {
+   "name": "Stone T-bar pull",
+   "range": "ceramic-stone-acrylic-pulls",
+   "size": "",
+   "finish": "White and brass"
+  },
+  "SE-54034": {
+   "name": "Oval marble pull",
+   "range": "ceramic-stone-acrylic-pulls",
+   "size": "",
+   "finish": "White and brass"
+  },
+  "SE-54035": {
+   "name": "Acrylic bar pull",
+   "range": "ceramic-stone-acrylic-pulls",
+   "size": "",
+   "finish": "Clear and brass"
+  },
+  "SE-54036": {
+   "name": "Acrylic back-to-back pull handle",
+   "range": "ceramic-stone-acrylic-pulls",
+   "size": "",
+   "finish": "Clear and brass"
+  },
+  "SE-54037": {
+   "name": "Acrylic T-bar pull",
+   "range": "ceramic-stone-acrylic-pulls",
+   "size": "",
+   "finish": "Smoke, pink and green"
+  },
+  "SE-54038": {
+   "name": "Inlay pull handle",
+   "range": "ceramic-stone-acrylic-pulls",
+   "size": "",
+   "finish": "White and green"
   }
  }
 }
