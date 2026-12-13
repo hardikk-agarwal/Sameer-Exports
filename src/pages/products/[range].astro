@@ -4,6 +4,7 @@ import Icon from '../../components/Icon.astro';
 import QuoteList from '../../components/QuoteList.astro';
 import { allRanges, catalogue, thumb, type Family, type Range } from '../../data/catalogue';
 import { photo, familyPhoto } from '../../data/photos';
+import { site } from '../../data/site';
 
 export function getStaticPaths() {
   return allRanges.map((range, i) => ({
@@ -25,11 +26,18 @@ const head = photo(art.name);
 const finishes = [...new Set(range.designs.map((d) => d.finish).filter(Boolean))];
 // Longest title that still fits a search result (about 60 characters).
 const pageTitle = [`${range.full} Manufacturer in India | Sameer Exports`, `${range.full} Manufacturer | Sameer Exports`].find((t) => t.length <= 60) ?? `${range.full} | Sameer Exports`;
+// The terms importers search with (wholesale, export, samples, private label), within a search result's ~160 characters.
+const wholesale = `Wholesale ${range.title.charAt(0).toLowerCase()}${range.title.slice(1)}`;
+const pageDescription = [
+  `${wholesale} from our factory in Aligarh, India: ${range.count} designs with item codes and finishes. Export prices, samples and private label on request.`,
+  `${wholesale} from Aligarh, India: ${range.count} designs with item codes and finishes. Export prices, samples and private label on request.`,
+].find((d) => d.length <= 160) ?? `${wholesale} from Aligarh, India: ${range.count} designs with item codes and finishes. Export prices and samples on request.`;
+const markets = `${site.markets.slice(0, -1).join(', ')} and ${site.markets.at(-1)}`;
 ---
 
 <Base
   title={pageTitle}
-  description={`${range.title} made in Aligarh, India, by Sameer Exports: ${range.count} designs with item codes, sizes and finishes. Ask for export prices.`}
+  description={pageDescription}
   breadcrumbs={[
     { name: 'Products', path: '/products/' },
     { name: range.title, path: `/products/${range.id}/` },
@@ -86,6 +94,10 @@ const pageTitle = [`${range.full} Manufacturer in India | Sameer Exports`, `${ra
           })
         }
       </ul>
+
+      <p class="range-note">
+        {family.text} {site.name} has made and exported builders’ hardware from Aligarh, India, since {site.founded}: door furniture, ironmongery and cabinet hardware for importers, wholesalers and builders in {markets}. Send your item codes and quantities for export prices; samples and private-label packing on request.
+      </p>
 
       <nav class="pager" aria-label="More ranges">
         {
@@ -294,12 +306,18 @@ const pageTitle = [`${range.full} Manufacturer in India | Sameer Exports`, `${ra
     outline-offset: 2px;
   }
 
+  .range-note {
+    max-width: 72ch;
+    margin-top: clamp(3rem, 2rem + 2vw, 4rem);
+    color: var(--muted);
+  }
+
   .pager {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
     gap: 1.5rem;
-    margin-top: clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
+    margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
     padding-top: 1.75rem;
     border-top: 1px solid var(--line);
   }

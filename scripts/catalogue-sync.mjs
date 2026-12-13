@@ -18,13 +18,13 @@ const FAMILIES = [
   {
     id: 'door-handles',
     name: 'Door handles',
-    text: 'Lever handles on backplate and on rose, mortice knobs and front door pull handles, in brass, iron, chrome and black.',
+    text: 'Lever handles on backplate and on rose, mortice door knobs and front door pull handles, in brass, iron, chrome and black.',
     ranges: ['chrome-and-black-lever-handles', 'chrome-and-black-handles-on-rose', 'brass-lever-handles', 'brass-rose-latches', 'iron-lever-handles', 'brass-mortice-knobs', 'iron-mortice-knobs-rose-handles', 'entrance-door-handles', 'hand-forged-entrance-door-handles'],
   },
   {
     id: 'door-fittings',
     name: 'Door fittings',
-    text: 'Knockers, letter plates, escutcheons, hinges, door stops, finger plates, bells and speakeasy grilles, in brass and iron.',
+    text: 'Knockers, letter plates and letter boxes, escutcheons, hinges, door stops, finger plates, bells and speakeasy grilles, in brass and iron.',
     ranges: ['brass-door-knockers', 'iron-knockers', 'brass-letter-plates', 'iron-letter-plates', 'brass-escutcheons', 'iron-escutcheons', 'brass-hinges', 'iron-hinges', 'brass-door-stoppers', 'brass-newspaper-holders-finger-plates', 'brass-hammers-bells', 'speakeasy-side-light-grills'],
   },
   {
@@ -42,7 +42,7 @@ const FAMILIES = [
   {
     id: 'cabinet-hardware',
     name: 'Cabinet hardware',
-    text: 'Knobs, drawer pulls, cabinet and pull handles, flush pulls and rings, cage handles, cabinet fittings and castor wheels in brass and iron, and knobs and pulls in ceramic, stone and acrylic.',
+    text: 'Knobs, drawer pulls, cabinet, cupboard and pull handles, flush pulls and rings, cage handles, cabinet fittings and castors in brass and iron, and ceramic, stone and acrylic knobs and pulls.',
     ranges: ['brass-cabinet-knobs', 'iron-cabinet-knobs', 'ceramic-stone-acrylic-knobs', 'brass-drawer-pulls', 'iron-drawer-pulls', 'ceramic-stone-acrylic-pulls', 'brass-cabinet-handles', 'iron-cabinet-handles', 'brass-pull-handles', 'brass-flush-pulls-rings', 'iron-cage-handles', 'brass-cabinet-fittings', 'brass-castor-wheels'],
   },
   {

@@ -68,7 +68,7 @@
   {
    "id": "door-handles",
    "name": "Door handles",
-   "text": "Lever handles on backplate and on rose, mortice knobs and front door pull handles, in brass, iron, chrome and black.",
+   "text": "Lever handles on backplate and on rose, mortice door knobs and front door pull handles, in brass, iron, chrome and black.",
    "page": 6,
    "ranges": [
     {
@@ -1088,7 +1088,7 @@
   {
    "id": "door-fittings",
    "name": "Door fittings",
-   "text": "Knockers, letter plates, escutcheons, hinges, door stops, finger plates, bells and speakeasy grilles, in brass and iron.",
+   "text": "Knockers, letter plates and letter boxes, escutcheons, hinges, door stops, finger plates, bells and speakeasy grilles, in brass and iron.",
    "page": 12,
    "ranges": [
     {
@@ -3115,7 +3115,7 @@
   {
    "id": "cabinet-hardware",
    "name": "Cabinet hardware",
-   "text": "Knobs, drawer pulls, cabinet and pull handles, flush pulls and rings, cage handles, cabinet fittings and castor wheels in brass and iron, and knobs and pulls in ceramic, stone and acrylic.",
+   "text": "Knobs, drawer pulls, cabinet, cupboard and pull handles, flush pulls and rings, cage handles, cabinet fittings and castors in brass and iron, and ceramic, stone and acrylic knobs and pulls.",
    "page": 22,
    "ranges": [
     {
