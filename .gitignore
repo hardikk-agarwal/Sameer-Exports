@@ -12,3 +12,7 @@ legacy/images/architectural-ironmongery__gifs__tee-hinges-2640-bg.jpg
 legacy/images/architectural-ironmongery__gifs__tee-hinges-2678-bg.jpg
 legacy/images/architectural-ironmongery__gifs__tee-hinges-2690-bg.jpg
 backup/
+# Product-mask tool: the 224 MB model is downloaded by `npm run model`; its lockfile would point at a private npm feed.
+tools/cutouts/*.onnx
+tools/cutouts/*.part
+tools/cutouts/package-lock.json

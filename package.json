@@ -9,7 +9,10 @@
     "catalogue": "node scripts/catalogue-pdf.mjs",
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check": "node scripts/check.mjs",
+    "check:browser": "node scripts/check-browser.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.0",

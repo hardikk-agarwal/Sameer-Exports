@@ -1,6 +1,6 @@
 // The downloadable catalogue: an A4 PDF of every range and design on the website, laid out here and printed with the
 // installed Edge (or Chrome). Run `npm run catalogue` after `npm run images`. Writes the PDF into public/catalogue/ and
-// src/data/catalogue-pdf.json (page count, size and each range's page, used by the site's links).
+// src/data/catalogue-pdf.json (page count, size, each range's page for the site's links, and the fingerprint of its sources).
 import { mkdir, readFile, writeFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
@@ -12,6 +12,7 @@ import { site, people, certificates } from '../src/data/site.ts';
 import data from '../src/data/catalogue.json' with { type: 'json' };
 import meta from '../src/data/image-meta.json' with { type: 'json' };
 import mark from '../src/data/mark.json' with { type: 'json' };
+import { pdfSources } from './pdf-sources.mjs';
 
 const EDITION = 2026;
 const OUT_PDF = 'public/catalogue/sameer-exports-catalogue-2026.pdf';
@@ -415,12 +416,13 @@ await writeFile(htmlFile, html);
 // ---------- Print ----------
 
 const launch = async () => {
-  for (const channel of ['msedge', 'chrome']) {
+  // Edge or Chrome as installed; otherwise Playwright's Chromium (npx playwright-core install chromium).
+  for (const channel of ['msedge', 'chrome', undefined]) {
     try {
       return await chromium.launch({ channel });
     } catch {}
   }
-  throw new Error('Needs Microsoft Edge or Google Chrome installed to print the catalogue.');
+  throw new Error('Needs Microsoft Edge or Google Chrome installed to print the catalogue (or run npx playwright-core install chromium).');
 };
 const browser = await launch();
 const tab = await browser.newPage();
@@ -443,7 +445,7 @@ await tab.pdf({ path: OUT_PDF, preferCSSPageSize: true, printBackground: true, t
 await browser.close();
 
 const { size } = await stat(OUT_PDF);
-await writeFile(OUT_JSON, `${JSON.stringify({ edition: EDITION, pages: pages.length, bytes: size, families: familyPage, ranges: rangePage }, null, 2)}\n`);
+await writeFile(OUT_JSON, `${JSON.stringify({ edition: EDITION, pages: pages.length, bytes: size, sources: await pdfSources(), families: familyPage, ranges: rangePage }, null, 2)}\n`);
 console.log(`${OUT_PDF}: ${pages.length} pages, ${(size / 1e6).toFixed(1)} MB`);
 if (problems.length) {
   console.log(`${problems.length} layout problems:\n  ${problems.slice(0, 20).join('\n  ')}`);

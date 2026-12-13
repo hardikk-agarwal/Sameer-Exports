@@ -1,6 +1,6 @@
 # Sameer Exports (Brass Builders) website
 
-Static Astro site for brass-builders.com.
+Static Astro site for brass-builders.com. Working with an AI coding agent? Start with [AGENTS.md](AGENTS.md): the rules that keep the site, the images and the catalogue PDF working.
 
 ## Run
 
@@ -8,8 +8,11 @@ Static Astro site for brass-builders.com.
 npm install
 npm run dev       # http://localhost:4321
 npm run build     # static site in dist/
-npm run images    # rebuild the 124 product cut-outs, 729 catalogue photos, the 16 photographs, the 2 portraits, the certificate previews, og.jpg and the icons
+npm run images    # rebuild the 124 product cut-outs, 729 catalogue photos, the 17 photographs, the 4 portraits, the certificate previews, og.jpg and the icons
 npm run catalogue # the downloadable catalogue PDF, from the same data and photos (needs Microsoft Edge or Google Chrome)
+npm run check     # after a build: titles, links, images, CSP, sitemap, redirects, lockfile, masks, an up-to-date PDF
+npm run check:browser # after a build: every page at 360, 820 and 1440 px with the real headers, plus search and the quote list
+npm run indexnow  # after a release is live: tell Bing and the other IndexNow engines
 ```
 
 ## Catalogue data and product photos
@@ -46,6 +49,8 @@ Ranges from outside the PDF (`EXTRA` in the script) come from the three JSON fil
 
 `npm run images` cuts each product shown on its own (range tiles, the opening, the gallery, finishes) out of its white backdrop. `catalogue/site/mask` holds a product mask for every one of these photos, made with the BiRefNet-lite segmentation model (MIT licence): pixels the mask marks as product are never taken for backdrop (polished brass and chrome reflect white), and light areas it marks as background go (paper trapped inside a chain, shadowed openings, printed labels). A new cut-out photo needs a new mask. Photos that still give no clean cut-out (a piece as pale as the backdrop, a damaged scan, a stray object in the frame) are listed in `NO_CUTOUT` in `scripts/catalogue-sync.mjs`, so their ranges use their next best photo; they still show as photos on their range pages.
 
+The masks are made with `tools/cutouts` (its own `package.json`, so the model runtime stays out of the site build). Run `npm install` and `npm run model` there once (the model is downloaded, 224 MB, and ignored by git). `node sheet.mjs "<folder>"` makes numbered contact sheets of a folder of photos (file name and size under each, red under 800 px) to choose from; `node masks.mjs SE-1011,SE-3001` writes masks for photos already in `catalogue/site/p`; `node cutout.mjs "<photo>" SE-55001 [--crop l,t,r,b]` turns a new product photo into the piece on white, cropped, with its `p`, `t` and `mask` files. `--out <folder>` writes somewhere else for a trial.
+
 ### The catalogue on the site
 
 - `/products/` shows the six families and their 51 ranges, with a search box that finds any design by item code ("SE-1013", "1013") or by words in its name ("door knocker"), using `/designs.json`. The same search (`src/components/Finder.astro`, logic in `src/scripts/finder.ts`) opens from the magnifier in the header on every page, sits at the top of the phone menu, and is on the 404 page for visitors arriving on old catalogue links.
@@ -61,7 +66,7 @@ Ranges from outside the PDF (`EXTRA` in the script) come from the three JSON fil
 
 The mark is redrawn as vectors from `Logo/Sameer Exports logo.png` (unchanged). Masters, colours and usage notes are in `Logo/polished/` (see its README; `preview.html` compares old and new). The site uses the flat red mark from `src/data/mark.json` in the header and footer, `public/favicon.svg` and `public/logo.svg`; `npm run images` makes `favicon.ico`, `favicon-96x96.png` (for search results: Google wants a raster icon over 48 px and does not read SVG favicons), `apple-touch-icon.png` and `logo.png` (structured data) from those two SVGs.
 
-The portraits on the About and Contact pages come from `Logo/Sanjeev-new.jpeg` (a photographed passport print) and `Logo/Sarthak.jpeg`. `npm run images` swaps their backdrops for the same warm grey and crops them 4:5 (`PEOPLE` in `scripts/build-images.mjs`); for the print it also trims the print's edges, removes dust, corrects the faded colour and smooths the grain. Names, designations, phones and emails are in `src/data/site.ts` (`people`).
+The portraits on the About and Contact pages come from `Logo/`: `Sanjeev-new.jpeg` (a photographed passport print), `Sarthak.jpeg`, `Surya Prakash Agarwal.jpeg` and `Hardik Agarwal.jpeg`. `npm run images` swaps their backdrops for the same warm grey and crops them 4:5 (`PEOPLE` in `scripts/build-images.mjs`); for the print it also trims the print's edges, removes dust, corrects the faded colour and smooths the grain, and the mottled studio backdrop behind S.P. Agarwal is blended toward the grey rather than cut out (`soft`). Names, designations, phones and emails are in `src/data/site.ts` (`people` and `team`).
 
 ## Certificates
 
@@ -71,7 +76,9 @@ The About page's Certificates section (`/about/#certificates`) shows each entry 
 
 Build command `npm run build`, output directory `dist`. `public/_redirects` sends every old URL (for example `/casement-stay-supplier/index.html`, `/about-us.html`, `/query.html`) to the matching range of the new catalogue with a 301, and the range pages of the hidden families to `/products/`. On other hosts, recreate those redirects in the host's own config.
 
-The live site is the Cloudflare Pages project `sameer-exports-main`, connected to this repository: every push to `main` deploys to brass-builders.com. The Node version comes from `.node-version`.
+The live site is the Cloudflare Pages project `sameer-exports-main`, connected to this repository: every push to `main` deploys to brass-builders.com. The Node version comes from `.node-version`. Run `npm run check` and `npm run check:browser` before pushing. To undo a release, revert its commit and push, or pick an earlier deployment under Deployments in the Pages project (the old website's deployments, from the `master` branch, are there too).
+
+Cloudflare features left off on purpose: Rocket Loader (it rewrites the site's scripts, which the Content-Security-Policy then blocks), Speed Brain (the site sends its own speculation rules), Bot Fight Mode (it challenges link previews and AI crawlers without exceptions), Early Hints (Pages sends no Link headers to hint), and the managed robots.txt (it would add rules to the one in `public/`). On: HTTP/3, 0-RTT, Web Analytics, Crawler Hints, and an email when a production deployment fails.
 
 ## Search engines
 
@@ -80,7 +87,8 @@ The live site is the Cloudflare Pages project `sameer-exports-main`, connected t
 - Structured data on every page: LocalBusiness (address, hours, contacts) and WebSite (the site name Google shows). Range pages add a BreadcrumbList.
 - `/sitemap.xml` lists the home, products, about, contact and all range pages, with every product photo on its range page (for image search); `robots.txt` points to it. `/designs.json` (the search data) is sent with `X-Robots-Tag: noindex`.
 - `robots.txt` lets every crawler in, AI search and assistants included (Cloudflare AI Crawl Control blocks none), and its `Content-Signal` line allows search, AI answers and AI training. Change `ai-train=yes` to `no` to opt out of training.
-- IndexNow (Bing, Yandex and others): the key file is `public/5296c5540fcd54988382c75a310c0585.txt`. Cloudflare Crawler Hints (Caching > Configuration) is on, so changed pages are reported automatically.
+- IndexNow (Bing, Yandex and others): the key file is `public/5296c5540fcd54988382c75a310c0585.txt`. Cloudflare Crawler Hints (Caching > Configuration) is on, so changed pages are reported automatically; after a release, `npm run indexnow` also sends every page in the live sitemap (`node scripts/indexnow.mjs /about/ /contact/` sends a few).
+- Google Search Console (a Domain property) and Bing Webmaster Tools (imported from it) are verified and have the sitemap. "Crawled - currently not indexed" for some pages is normal for a young site and clears as it earns links; "Page with redirect" for old addresses is intended.
 - `public/speculation-rules.json` (sent through a `Speculation-Rules` header) lets Chrome and Edge prefetch a page when a visitor hovers its link, so pages open almost instantly.
 
 ## Security
