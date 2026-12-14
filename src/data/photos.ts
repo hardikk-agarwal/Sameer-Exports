@@ -17,7 +17,7 @@ const alts = {
   lock: 'Traditional brass lock on a black wooden door',
   'old-door': 'Brass handle on an old wooden door',
   'door-lever': 'Silver lever handle on a grey door in slanting light',
-  'door-chain': 'Brass door chain with its keeper and slide plate',
+  'door-chain': 'Antique brass drop-bar gate latch on timber',
   'chain-guard': 'Brass door chain fitted across a white door and its frame',
   'window-latch': 'Barrel bolt on an open wooden casement window',
   'drawer-knob': 'Brass knob on a cabinet drawer in low light',
@@ -30,7 +30,7 @@ export type PhotoName = keyof typeof alts;
 export const familyPhoto: Record<string, { name: PhotoName; pos: string }> = {
   'door-handles': { name: 'lever', pos: '38% 30%' },
   'door-fittings': { name: 'iron-knocker', pos: '72% 42%' },
-  'locks-bolts-latches': { name: 'door-chain', pos: '37% 46%' },
+  'locks-bolts-latches': { name: 'door-chain', pos: '50% 50%' },
   'window-fittings': { name: 'window-latch', pos: '30% 55%' },
   'cabinet-hardware': { name: 'drawer-knob', pos: '45% 60%' },
   'hooks-home-fittings': { name: 'brass-hooks', pos: '55% 40%' },
