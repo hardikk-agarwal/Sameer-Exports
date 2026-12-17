@@ -446,8 +446,16 @@ img {
   margin-top: 9mm;
 }
 
+.contents-body .toc {
+  margin-top: 7mm;
+}
+
 .toc-fam {
   margin-bottom: 6mm;
+}
+
+.contents-body .toc-fam {
+  margin-bottom: 4mm;
 }
 
 .toc-row {
@@ -462,6 +470,10 @@ img {
   overflow: hidden;
 }
 
+.contents-body .toc-row {
+  padding: 0.7mm 0;
+}
+
 .toc-head {
   break-after: avoid;
   padding: 1.6mm 0;
@@ -469,6 +481,10 @@ img {
   font-size: 10.5pt;
   font-weight: 500;
   font-stretch: 110%;
+}
+
+.contents-body .toc-head {
+  padding: 1mm 0;
 }
 
 .toc-head span:last-child {

@@ -16,6 +16,7 @@ const cards = [
   { slot: 'd', family: family('window-fittings'), image: photo('window-latch'), pos: '27% 55%', zoom: 1, origin: '50% 50%' },
   { slot: 'e', family: family('cabinet-hardware'), image: photo('drawer-knob'), pos: '38% 60%', zoom: 1, origin: '50% 50%' },
   { slot: 'f', family: family('hooks-home-fittings'), image: photo('brass-hooks'), pos: '58% 40%', zoom: 1, origin: '50% 50%' },
+  { slot: 'g', family: family('furniture-fittings'), image: photo('furniture-fittings'), pos: '50% 50%', zoom: 1, origin: '50% 50%' },
 ];
 const count = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven'][families.length] ?? families.length;
 const artisan = photo('artisan');
@@ -30,8 +31,8 @@ const steps = [
 ---
 
 <Base
-  title="Brass Door & Cabinet Hardware Manufacturer | Sameer Exports"
-  description={`Manufacturer and exporter of brass and iron door handles, door furniture, cabinet knobs and pulls, window fittings and hooks: ${totalDesigns} designs, ISO 9001 certified.`}
+  title="Brass & Iron Hardware Manufacturer | Sameer Exports"
+  description={`Brass and iron hardware from India: door furniture, furniture fittings, locks, window fittings, cabinet hardware and hooks. ${totalDesigns} designs for wholesale buyers.`}
   opening="paper"
   quoteInOpening
 >
@@ -183,7 +184,7 @@ const steps = [
     color: var(--muted);
   }
 
-  /* Families: photographs in two rows, wide-middle-narrow over narrow-middle-wide */
+  /* Families: three cards above, four below */
   .families {
     padding-bottom: var(--section);
   }
@@ -222,11 +223,15 @@ const steps = [
   }
 
   .card-e {
-    grid-column: 4 / span 4;
+    grid-column: 4 / span 3;
   }
 
   .card-f {
-    grid-column: 8 / -1;
+    grid-column: 7 / span 3;
+  }
+
+  .card-g {
+    grid-column: 10 / -1;
   }
 
   .card a {
@@ -407,7 +412,8 @@ const steps = [
     .card-c,
     .card-d,
     .card-e,
-    .card-f {
+    .card-f,
+    .card-g {
       grid-column: span 6;
     }
 
@@ -435,7 +441,8 @@ const steps = [
     .card-c,
     .card-d,
     .card-e,
-    .card-f {
+    .card-f,
+    .card-g {
       grid-column: 1 / -1;
     }
 

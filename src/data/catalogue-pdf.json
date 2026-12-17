@@ -1,15 +1,16 @@
 {
   "edition": 2026,
-  "pages": 73,
-  "bytes": 8097095,
-  "sources": "47953d594c5418e2",
+  "pages": 75,
+  "bytes": 8296578,
+  "sources": "dce7dddb2c918326",
   "families": {
     "door-handles": 5,
     "door-fittings": 19,
     "locks-bolts-latches": 32,
     "window-fittings": 41,
     "cabinet-hardware": 47,
-    "hooks-home-fittings": 64
+    "furniture-fittings": 64,
+    "hooks-home-fittings": 66
   },
   "ranges": {
     "chrome-and-black-lever-handles": 5,
@@ -57,11 +58,15 @@
     "iron-cage-handles": 60,
     "brass-cabinet-fittings": 61,
     "brass-castor-wheels": 63,
-    "brass-hooks": 64,
-    "iron-hooks": 67,
-    "brass-curtain-holds-tie-backs": 68,
-    "brass-bathroom-fittings": 69,
-    "brass-stair-fittings": 71,
-    "cast-iron-pulleys": 72
+    "keyhole-escutcheons": 64,
+    "decorative-backplates": 65,
+    "furniture-pulls": 65,
+    "furniture-knobs": 65,
+    "brass-hooks": 66,
+    "iron-hooks": 69,
+    "brass-curtain-holds-tie-backs": 70,
+    "brass-bathroom-fittings": 71,
+    "brass-stair-fittings": 73,
+    "cast-iron-pulleys": 74
   }
 }

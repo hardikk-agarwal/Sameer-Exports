@@ -46,6 +46,12 @@ const FAMILIES = [
     ranges: ['brass-cabinet-knobs', 'iron-cabinet-knobs', 'ceramic-stone-acrylic-knobs', 'brass-drawer-pulls', 'iron-drawer-pulls', 'ceramic-stone-acrylic-pulls', 'brass-cabinet-handles', 'iron-cabinet-handles', 'brass-pull-handles', 'brass-flush-pulls-rings', 'iron-cage-handles', 'brass-cabinet-fittings', 'brass-castor-wheels'],
   },
   {
+    id: 'furniture-fittings',
+    name: 'Furniture fittings',
+    text: 'Black-finish keyhole escutcheons, decorative backplates, furniture pulls and cabinet knobs.',
+    ranges: ['keyhole-escutcheons', 'decorative-backplates', 'furniture-pulls', 'furniture-knobs'],
+  },
+  {
     id: 'hooks-home-fittings',
     name: 'Hooks and home fittings',
     text: 'Hooks in brass and iron, curtain holds and tie backs, bathroom fittings, stair fittings and cast iron pulleys.',
@@ -53,7 +59,7 @@ const FAMILIES = [
   },
 ];
 // Ranges from outside the PDF, each file with its ranges and designs; their photos are already in catalogue/site/p and t.
-const EXTRA = ['catalogue/door-handles.json', 'catalogue/security-chain-locks.json', 'catalogue/ceramic-stone-acrylic.json'];
+const EXTRA = ['catalogue/door-handles.json', 'catalogue/security-chain-locks.json', 'catalogue/ceramic-stone-acrylic.json', 'catalogue/furniture-fittings.json'];
 // Ranges on the home page rail, in order.
 const GALLERY = [
   'Brass Door Knockers', 'Brass Lever Handles', 'Brass Cabinet Knobs', 'Brass Rose Latches', 'Brass Drawer Pulls', 'Brass Hooks',

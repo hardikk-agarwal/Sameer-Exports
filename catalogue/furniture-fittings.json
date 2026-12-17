@@ -1,0 +1,27 @@
+{
+ "about": "Furniture fittings from 16 product photos supplied on 17 December 2026. Images have been cut out onto white; the dark finish is described as photographed. Sizes and exact material were not supplied.",
+ "ranges": [
+  { "id": "keyhole-escutcheons", "name": "Keyhole escutcheons", "title": "Keyhole escutcheons", "full": "Keyhole Escutcheons", "image": "SE-55009" },
+  { "id": "decorative-backplates", "name": "Decorative backplates", "title": "Decorative backplates", "full": "Decorative Backplates", "image": "SE-55014" },
+  { "id": "furniture-pulls", "name": "Furniture pulls", "title": "Furniture pulls", "full": "Furniture Pulls", "image": "SE-55015" },
+  { "id": "furniture-knobs", "name": "Furniture knobs", "title": "Furniture knobs", "full": "Furniture Knobs", "image": "SE-55016" }
+ ],
+ "designs": [
+  { "code": "SE-55001", "range": "keyhole-escutcheons", "name": "Rectangular keyhole escutcheon", "size": "", "finish": "Black finish", "photo": "SE-55001.jpg" },
+  { "code": "SE-55002", "range": "furniture-pulls", "name": "Slender pull handle", "size": "", "finish": "Black finish", "photo": "SE-55002.jpg" },
+  { "code": "SE-55003", "range": "keyhole-escutcheons", "name": "Horizontal rectangular keyhole escutcheon", "size": "", "finish": "Black finish", "photo": "SE-55003.jpg" },
+  { "code": "SE-55004", "range": "keyhole-escutcheons", "name": "Oval keyhole escutcheon", "size": "", "finish": "Black finish", "photo": "SE-55004.jpg" },
+  { "code": "SE-55005", "range": "keyhole-escutcheons", "name": "Scroll keyhole plate", "size": "", "finish": "Black finish", "photo": "SE-55005.jpg" },
+  { "code": "SE-55006", "range": "decorative-backplates", "name": "Flower-pattern backplate", "size": "", "finish": "Black finish", "photo": "SE-55006.jpg" },
+  { "code": "SE-55007", "range": "keyhole-escutcheons", "name": "Ornate keyhole escutcheon", "size": "", "finish": "Black finish", "photo": "SE-55007.jpg" },
+  { "code": "SE-55008", "range": "keyhole-escutcheons", "name": "Diamond keyhole escutcheon", "size": "", "finish": "Black finish", "photo": "SE-55008.jpg" },
+  { "code": "SE-55009", "range": "keyhole-escutcheons", "name": "Diamond keyhole plate", "size": "", "finish": "Black finish", "photo": "SE-55009.jpg" },
+  { "code": "SE-55010", "range": "keyhole-escutcheons", "name": "Long scroll keyhole escutcheon", "size": "", "finish": "Black finish", "photo": "SE-55010.jpg" },
+  { "code": "SE-55011", "range": "decorative-backplates", "name": "Diamond backplate", "size": "", "finish": "Black finish", "photo": "SE-55011.jpg" },
+  { "code": "SE-55012", "range": "furniture-knobs", "name": "Round cabinet knob", "size": "", "finish": "Black finish", "photo": "SE-55012.jpg" },
+  { "code": "SE-55013", "range": "furniture-pulls", "name": "Curved pull handle", "size": "", "finish": "Black finish", "photo": "SE-55013.jpg" },
+  { "code": "SE-55014", "range": "decorative-backplates", "name": "Scroll backplate", "size": "", "finish": "Black finish", "photo": "SE-55014.jpg" },
+  { "code": "SE-55015", "range": "furniture-pulls", "name": "Drop ring pull", "size": "", "finish": "Black finish", "photo": "SE-55015.jpg" },
+  { "code": "SE-55016", "range": "furniture-knobs", "name": "Round cabinet knob", "size": "", "finish": "Black finish", "photo": "SE-55016.jpg" }
+ ]
+}

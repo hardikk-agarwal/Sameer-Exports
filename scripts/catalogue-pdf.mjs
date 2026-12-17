@@ -318,7 +318,7 @@ const about = () => {
 };
 
 const contents = () => `<section class="page sheet">${run('Contents')}
-  <div class="sheet-body">
+  <div class="sheet-body contents-body">
     <p class="kicker">Catalogue ${EDITION}</p>
     <h1 class="sheet-title">Contents</h1>
     <p class="lede">${designCount} designs in ${rangeCount} ranges. Every design has an item code: send us the codes and quantities you need for a quote.</p>

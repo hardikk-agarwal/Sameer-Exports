@@ -8,7 +8,7 @@ Static Astro site for brass-builders.com. Working with an AI coding agent? Start
 npm install
 npm run dev       # http://localhost:4321
 npm run build     # static site in dist/
-npm run images    # rebuild the 124 product cut-outs, 729 catalogue photos, the 17 photographs, the 4 portraits, the certificate previews, og.jpg and the icons
+npm run images                      # rebuild the 140 product cut-outs, 745 catalogue photos, the 18 photographs, the 4 portraits, the certificate previews, og.jpg and the icons
 npm run catalogue # the downloadable catalogue PDF, from the same data and photos (needs Microsoft Edge or Google Chrome)
 npm run check     # after a build: titles, links, images, CSP, sitemap, redirects, lockfile, masks, an up-to-date PDF
 npm run check:browser # after a build: every page at 360, 820 and 1440 px with the real headers, plus search and the quote list
@@ -27,11 +27,11 @@ npm run images                      # cuts out the picked photos and converts ev
 
 `catalogue-sync.mjs` picks one photo per range by sharpness, shape, finish colour and name (a pulley for pulleys, a vase for vases), plus the home page rail (`GALLERY`) and one example per finish code. To change a range's photo, adjust the scoring or the lists at the top of that script rather than editing the JSON. It also lists every design under its range, fixing spelling in names (`clean`), finish labels (`FINISH_FIX`) and size spacing (`sizeText`). `catalogue/catalogue-text.txt` is the PDF's text, used for page numbers.
 
-The site groups ranges into families by what the pieces are for, the way buyers look for them: door handles, door fittings, locks, bolts and latches, window fittings, cabinet hardware, and hooks and home fittings (`FAMILIES` in the script). The material stays in each range's name (Brass lever handles, Iron lever handles), so a family shows both materials side by side. The PDF itself is organised by material.
+The site groups ranges into families by what the pieces are for, the way buyers look for them: door handles, door fittings, locks, bolts and latches, window fittings, cabinet hardware, furniture fittings, and hooks and home fittings (`FAMILIES` in the script). The material stays in each range's name (Brass lever handles, Iron lever handles), so a family shows both materials side by side. The PDF itself is organised by material.
 
 The PDF's wood, bone and aluminium, and art ware, garden and saddlery ranges (252 designs, still in the PDF) are in no family, so the sync leaves them out of `src/data/catalogue.json`. None of their ranges, search results, photos or counts are on the site, and neither are the two finishes only they use (EPNS, anodized). `public/_redirects` sends their old range pages to `/products/`. To show them again, add their range ids to a family in `FAMILIES` (or to a new one), re-run the sync and `npm run images`, and delete those redirects. A new family also needs a photo (`familyPhoto` in `src/data/photos.ts`) and a home page card (`src/pages/index.astro`).
 
-Ranges from outside the PDF (`EXTRA` in the script) come from the three JSON files below.
+Ranges from outside the PDF (`EXTRA` in the script) come from the four JSON files below.
 
 ### Security chain locks
 
@@ -45,6 +45,10 @@ Ranges from outside the PDF (`EXTRA` in the script) come from the three JSON fil
 
 `catalogue/ceramic-stone-acrylic.json` adds two ranges under Cabinet hardware: Ceramic, stone and acrylic knobs (32 designs, SE-54001 to SE-54032: ceramic first, then stone, then acrylic and clear) after the iron cabinet knobs, and Ceramic, stone and acrylic pulls (6 designs, SE-54033 to SE-54038) after the iron drawer pulls. They come from 141 WhatsApp product photos of December 2026; 38 clean, relevant ones were kept (`photo` is each one's file name) and repeats, screenshots, collages, pieces held in a hand, mixed group shots and wooden, brass or rope pieces were left out. Each kept photo was cut out with its BiRefNet-lite mask (in `catalogue/site/mask`) onto white and cropped to the piece; many show a knob's front and side, a few show one design in several colours. Names give the material and the pattern, the finish field the colours; sizes are not known yet, so add them to the JSON when you have them and re-run the sync.
 
+### Furniture fittings
+
+`catalogue/furniture-fittings.json` adds 16 supplied furniture fittings as four ranges: keyhole escutcheons, decorative backplates, furniture pulls and furniture knobs (SE-55001 to SE-55016). The original WhatsApp photos are kept by item code in `catalogue/furniture-fittings/`; the `p`, `t` and BiRefNet-lite mask files are generated in `catalogue/site/`. Only the background was removed; the dark finish is described as photographed. Exact material and sizes were not supplied, so they are not claimed.
+
 ### Product cut-outs
 
 `npm run images` cuts each product shown on its own (range tiles, the opening, the gallery, finishes) out of its white backdrop. `catalogue/site/mask` holds a product mask for every one of these photos, made with the BiRefNet-lite segmentation model (MIT licence): pixels the mask marks as product are never taken for backdrop (polished brass and chrome reflect white), and light areas it marks as background go (paper trapped inside a chain, shadowed openings, printed labels). A new cut-out photo needs a new mask. Photos that still give no clean cut-out (a piece as pale as the backdrop, a damaged scan, a stray object in the frame) are listed in `NO_CUTOUT` in `scripts/catalogue-sync.mjs`, so their ranges use their next best photo; they still show as photos on their range pages.
@@ -53,7 +57,7 @@ The masks are made with `tools/cutouts` (its own `package.json`, so the model ru
 
 ### The catalogue on the site
 
-- `/products/` shows the six families and their 51 ranges, with a search box that finds any design by item code ("SE-1013", "1013") or by words in its name ("door knocker"), using `/designs.json`. The same search (`src/components/Finder.astro`, logic in `src/scripts/finder.ts`) opens from the magnifier in the header on every page, sits at the top of the phone menu, and is on the 404 page for visitors arriving on old catalogue links.
+- `/products/` shows the seven families and their 55 ranges, with a search box that finds any design by item code ("SE-1013", "1013") or by words in its name ("door knocker"), using `/designs.json`. The same search (`src/components/Finder.astro`, logic in `src/scripts/finder.ts`) opens from the magnifier in the header on every page, sits at the top of the phone menu, and is on the 404 page for visitors arriving on old catalogue links.
 - Each range has its own page, `/products/<range>/` (`src/pages/products/[range].astro`), with every design's photo, code, name, size and finish. Each design has an anchor (`#se-1013`), which the search results and the home page rail link to.
 - "Add to quote list" on a design keeps it in the visitor's browser (`src/components/QuoteList.astro`, localStorage). The bar at the bottom of the page opens the quote form with the codes already in the message and their ranges ticked; the list clears after the form sends through Formspree or Web3Forms.
 - The catalogue PDF (`public/catalogue/sameer-exports-catalogue-2026.pdf`) is made from the site's own data and photos (see below). The products page, the footer and the contact page offer it for download; each range page opens it at that range's page.

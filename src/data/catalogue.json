@@ -1,7 +1,7 @@
 {
- "source": "Sameer Exports catalogue 2026 (catalogue/Sameer-Exports-Catalogue.pdf), plus catalogue/door-handles.json and catalogue/security-chain-locks.json and catalogue/ceramic-stone-acrylic.json",
- "designs": 729,
- "ranges": 51,
+ "source": "Sameer Exports catalogue 2026 (catalogue/Sameer-Exports-Catalogue.pdf), plus catalogue/door-handles.json and catalogue/security-chain-locks.json and catalogue/ceramic-stone-acrylic.json and catalogue/furniture-fittings.json",
+ "designs": 745,
+ "ranges": 55,
  "finishes": [
   {
    "code": "BPL",
@@ -4385,6 +4385,154 @@
    ]
   },
   {
+   "id": "furniture-fittings",
+   "name": "Furniture fittings",
+   "text": "Black-finish keyhole escutcheons, decorative backplates, furniture pulls and cabinet knobs.",
+   "page": null,
+   "ranges": [
+    {
+     "id": "keyhole-escutcheons",
+     "name": "Keyhole escutcheons",
+     "title": "Keyhole escutcheons",
+     "full": "Keyhole Escutcheons",
+     "count": 8,
+     "page": null,
+     "image": "SE-55009",
+     "designs": [
+      {
+       "code": "SE-55001",
+       "name": "Rectangular keyhole escutcheon",
+       "size": "",
+       "finish": "Black finish"
+      },
+      {
+       "code": "SE-55003",
+       "name": "Horizontal rectangular keyhole escutcheon",
+       "size": "",
+       "finish": "Black finish"
+      },
+      {
+       "code": "SE-55004",
+       "name": "Oval keyhole escutcheon",
+       "size": "",
+       "finish": "Black finish"
+      },
+      {
+       "code": "SE-55005",
+       "name": "Scroll keyhole plate",
+       "size": "",
+       "finish": "Black finish"
+      },
+      {
+       "code": "SE-55007",
+       "name": "Ornate keyhole escutcheon",
+       "size": "",
+       "finish": "Black finish"
+      },
+      {
+       "code": "SE-55008",
+       "name": "Diamond keyhole escutcheon",
+       "size": "",
+       "finish": "Black finish"
+      },
+      {
+       "code": "SE-55009",
+       "name": "Diamond keyhole plate",
+       "size": "",
+       "finish": "Black finish"
+      },
+      {
+       "code": "SE-55010",
+       "name": "Long scroll keyhole escutcheon",
+       "size": "",
+       "finish": "Black finish"
+      }
+     ]
+    },
+    {
+     "id": "decorative-backplates",
+     "name": "Decorative backplates",
+     "title": "Decorative backplates",
+     "full": "Decorative Backplates",
+     "count": 3,
+     "page": null,
+     "image": "SE-55014",
+     "designs": [
+      {
+       "code": "SE-55006",
+       "name": "Flower-pattern backplate",
+       "size": "",
+       "finish": "Black finish"
+      },
+      {
+       "code": "SE-55011",
+       "name": "Diamond backplate",
+       "size": "",
+       "finish": "Black finish"
+      },
+      {
+       "code": "SE-55014",
+       "name": "Scroll backplate",
+       "size": "",
+       "finish": "Black finish"
+      }
+     ]
+    },
+    {
+     "id": "furniture-pulls",
+     "name": "Furniture pulls",
+     "title": "Furniture pulls",
+     "full": "Furniture Pulls",
+     "count": 3,
+     "page": null,
+     "image": "SE-55015",
+     "designs": [
+      {
+       "code": "SE-55002",
+       "name": "Slender pull handle",
+       "size": "",
+       "finish": "Black finish"
+      },
+      {
+       "code": "SE-55013",
+       "name": "Curved pull handle",
+       "size": "",
+       "finish": "Black finish"
+      },
+      {
+       "code": "SE-55015",
+       "name": "Drop ring pull",
+       "size": "",
+       "finish": "Black finish"
+      }
+     ]
+    },
+    {
+     "id": "furniture-knobs",
+     "name": "Furniture knobs",
+     "title": "Furniture knobs",
+     "full": "Furniture Knobs",
+     "count": 2,
+     "page": null,
+     "image": "SE-55016",
+     "designs": [
+      {
+       "code": "SE-55012",
+       "name": "Round cabinet knob",
+       "size": "",
+       "finish": "Black finish"
+      },
+      {
+       "code": "SE-55016",
+       "name": "Round cabinet knob",
+       "size": "",
+       "finish": "Black finish"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "hooks-home-fittings",
    "name": "Hooks and home fittings",
    "text": "Hooks in brass and iron, curtain holds and tie backs, bathroom fittings, stair fittings and cast iron pulleys.",
@@ -5852,6 +6000,102 @@
    "range": "ceramic-stone-acrylic-pulls",
    "size": "",
    "finish": "White and green"
+  },
+  "SE-55001": {
+   "name": "Rectangular keyhole escutcheon",
+   "range": "keyhole-escutcheons",
+   "size": "",
+   "finish": "Black finish"
+  },
+  "SE-55002": {
+   "name": "Slender pull handle",
+   "range": "furniture-pulls",
+   "size": "",
+   "finish": "Black finish"
+  },
+  "SE-55003": {
+   "name": "Horizontal rectangular keyhole escutcheon",
+   "range": "keyhole-escutcheons",
+   "size": "",
+   "finish": "Black finish"
+  },
+  "SE-55004": {
+   "name": "Oval keyhole escutcheon",
+   "range": "keyhole-escutcheons",
+   "size": "",
+   "finish": "Black finish"
+  },
+  "SE-55005": {
+   "name": "Scroll keyhole plate",
+   "range": "keyhole-escutcheons",
+   "size": "",
+   "finish": "Black finish"
+  },
+  "SE-55006": {
+   "name": "Flower-pattern backplate",
+   "range": "decorative-backplates",
+   "size": "",
+   "finish": "Black finish"
+  },
+  "SE-55007": {
+   "name": "Ornate keyhole escutcheon",
+   "range": "keyhole-escutcheons",
+   "size": "",
+   "finish": "Black finish"
+  },
+  "SE-55008": {
+   "name": "Diamond keyhole escutcheon",
+   "range": "keyhole-escutcheons",
+   "size": "",
+   "finish": "Black finish"
+  },
+  "SE-55009": {
+   "name": "Diamond keyhole plate",
+   "range": "keyhole-escutcheons",
+   "size": "",
+   "finish": "Black finish"
+  },
+  "SE-55010": {
+   "name": "Long scroll keyhole escutcheon",
+   "range": "keyhole-escutcheons",
+   "size": "",
+   "finish": "Black finish"
+  },
+  "SE-55011": {
+   "name": "Diamond backplate",
+   "range": "decorative-backplates",
+   "size": "",
+   "finish": "Black finish"
+  },
+  "SE-55012": {
+   "name": "Round cabinet knob",
+   "range": "furniture-knobs",
+   "size": "",
+   "finish": "Black finish"
+  },
+  "SE-55013": {
+   "name": "Curved pull handle",
+   "range": "furniture-pulls",
+   "size": "",
+   "finish": "Black finish"
+  },
+  "SE-55014": {
+   "name": "Scroll backplate",
+   "range": "decorative-backplates",
+   "size": "",
+   "finish": "Black finish"
+  },
+  "SE-55015": {
+   "name": "Drop ring pull",
+   "range": "furniture-pulls",
+   "size": "",
+   "finish": "Black finish"
+  },
+  "SE-55016": {
+   "name": "Round cabinet knob",
+   "range": "furniture-knobs",
+   "size": "",
+   "finish": "Black finish"
   }
  }
 }
