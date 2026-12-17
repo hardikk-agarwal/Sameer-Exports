@@ -1,10 +1,10 @@
 {
- "about": "Furniture fittings from 16 product photos supplied on 17 December 2026. Images have been cut out onto white; the dark finish is described as photographed. Sizes and exact material were not supplied.",
+ "about": "Furniture fittings: 16 designs from photos supplied on 17 December 2026. The photos for SE-55012 and SE-55016 were refreshed with angled views showing the knobs' depth. Keyhole escutcheons are shown upright, with the round key entry above the shaft. Images have been cut out onto white; the dark finish is described as photographed. Sizes and exact material were not supplied.",
  "ranges": [
   { "id": "keyhole-escutcheons", "name": "Keyhole escutcheons", "title": "Keyhole escutcheons", "full": "Keyhole Escutcheons", "image": "SE-55009" },
   { "id": "decorative-backplates", "name": "Decorative backplates", "title": "Decorative backplates", "full": "Decorative Backplates", "image": "SE-55014" },
   { "id": "furniture-pulls", "name": "Furniture pulls", "title": "Furniture pulls", "full": "Furniture Pulls", "image": "SE-55015" },
-  { "id": "furniture-knobs", "name": "Furniture knobs", "title": "Furniture knobs", "full": "Furniture Knobs", "image": "SE-55016" }
+  { "id": "furniture-knobs", "name": "Furniture knobs", "title": "Furniture knobs", "full": "Furniture Knobs", "image": "SE-55012" }
  ],
  "designs": [
   { "code": "SE-55001", "range": "keyhole-escutcheons", "name": "Rectangular keyhole escutcheon", "size": "", "finish": "Black finish", "photo": "SE-55001.jpg" },

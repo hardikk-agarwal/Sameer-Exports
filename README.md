@@ -47,7 +47,7 @@ Ranges from outside the PDF (`EXTRA` in the script) come from the four JSON file
 
 ### Furniture fittings
 
-`catalogue/furniture-fittings.json` adds 16 supplied furniture fittings as four ranges: keyhole escutcheons, decorative backplates, furniture pulls and furniture knobs (SE-55001 to SE-55016). The original WhatsApp photos are kept by item code in `catalogue/furniture-fittings/`; the `p`, `t` and BiRefNet-lite mask files are generated in `catalogue/site/`. Only the background was removed; the dark finish is described as photographed. Exact material and sizes were not supplied, so they are not claimed. The family cover uses the owner's photo of a Sameer Exports product, with permission to reuse it.
+`catalogue/furniture-fittings.json` adds 16 supplied furniture fittings as four ranges: keyhole escutcheons, decorative backplates, furniture pulls and furniture knobs (SE-55001 to SE-55016). The source photos are kept by item code in `catalogue/furniture-fittings/`; the `p`, `t` and BiRefNet-lite mask files are generated in `catalogue/site/`. Keyhole escutcheons are oriented upright, with the round key entry above the shaft. Photos for knobs SE-55012 and SE-55016 were refreshed with angled views showing their depth. Only the backgrounds were removed; the dark finish is described as photographed. Exact material and sizes were not supplied, so they are not claimed. The family cover uses the owner's photo of a Sameer Exports product, with permission to reuse it.
 
 ### Product cut-outs
 
