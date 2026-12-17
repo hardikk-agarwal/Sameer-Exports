@@ -19,7 +19,7 @@ const alts = {
   'door-lever': 'Silver lever handle on a grey door in slanting light',
   'door-chain': 'Antique brass drop-bar gate latch on timber',
   'chain-guard': 'Brass door chain fitted across a white door and its frame',
-  'furniture-fittings': 'Black-finish drop ring pull on white',
+  'furniture-fittings': 'Antique brass furniture pull on a dark wooden drawer',
   'window-latch': 'Barrel bolt on an open wooden casement window',
   'drawer-knob': 'Brass knob on a cabinet drawer in low light',
   'brass-hooks': 'Brass double hooks under a white shelf',

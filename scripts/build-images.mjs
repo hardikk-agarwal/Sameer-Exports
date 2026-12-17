@@ -32,7 +32,7 @@ const PHOTOS = [
   { name: 'old-door', id: 'photo-1569478675936-6fc5997f2519', credit: 'Roger Bradshaw', widths: [800, 1400, 2200] },
   { name: 'door-lever', id: 'photo-1583691028182-e8f01e74bfa2', credit: 'Shyam', widths: [800, 1400, 2200], crop: { left: 0.22 }, band: 0.55 },
   { name: 'door-chain', src: 'catalogue/security-chain-locks.jpg', credit: 'Sameer Exports', widths: [800, 1200, 1800] },
-  { name: 'furniture-fittings', src: 'catalogue/site/p/SE-55015.jpg', credit: 'Sameer Exports', widths: [600, 1000, 1500] },
+  { name: 'furniture-fittings', src: 'catalogue/furniture-fittings/cover.jpg', credit: 'Used with permission', widths: [600, 1000, 1500] },
   // A retailer's product photo found through Bing image search (owner and licence unknown), widened with more door.
   { name: 'chain-guard', src: 'catalogue/security-chain-locks-door.jpg', credit: 'Unknown (via Bing image search)', widths: [800, 1400, 2200], band: 0.5 },
   { name: 'window-latch', id: 'photo-1751757637987-dac8ec190d0d', credit: 'Aletra ekaye', widths: [800, 1400, 2200] },
